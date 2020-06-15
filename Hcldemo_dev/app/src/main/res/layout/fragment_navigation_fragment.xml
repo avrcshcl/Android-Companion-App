@@ -16,15 +16,16 @@
         android:gravity="center|left">
 
         <de.hdodenhof.circleimageview.CircleImageView
-            android:layout_width="wrap_content"
-            android:layout_height="match_parent"
-            android:src="@drawable/btnlwa_launcher"/>
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:src="@drawable/ic_alexa_launcher"/>
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginLeft="10dp"
-            android:text="Menu"
+            android:text="Amazon Alexa"
+            android:fontFamily="@font/amazonemberdisplay_bold"
             android:textSize="30dp"
             android:textStyle="bold"
             android:textColor="#FAFAFA" />
@@ -41,10 +42,10 @@
         android:id="@+id/login">
 
 
-        <de.hdodenhof.circleimageview.CircleImageView
-            android:layout_width="24dp"
-            android:layout_height="24dp"
-            android:src="@drawable/ic_alexa_launcher"/>
+<!--        <de.hdodenhof.circleimageview.CircleImageView-->
+<!--            android:layout_width="24dp"-->
+<!--            android:layout_height="24dp"-->
+<!--            android:src="@drawable/ic_alexa_launcher"/>-->
 
         <TextView
             android:layout_width="match_parent"
@@ -52,6 +53,7 @@
             android:layout_marginLeft="20dp"
             android:text="Sign in "
             android:textSize="20dp"
+            android:fontFamily="@font/amazonemberdisplay_regular"
             android:textColor="#FAFAFA" />
     </LinearLayout>
 
@@ -65,47 +67,48 @@
         android:id="@+id/connect">
 
 
-        <de.hdodenhof.circleimageview.CircleImageView
-            android:layout_width="wrap_content"
-            android:layout_height="match_parent"
-            android:src="@drawable/ic_check_black_24dp"/>
+<!--        <de.hdodenhof.circleimageview.CircleImageView-->
+<!--            android:layout_width="wrap_content"-->
+<!--            android:layout_height="match_parent"-->
+<!--            android:src="@drawable/ic_check_black_24dp"/>-->
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
             android:layout_marginLeft="20dp"
+            android:fontFamily="@font/amazonemberdisplay_regular"
             android:text="Connect "
             android:textSize="20dp"
             android:textColor="#FAFAFA"/>
 
     </LinearLayout>
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:layout_marginLeft="30dp"
-        android:layout_marginTop="20dp"
-        android:gravity="center|left"
-        android:id="@+id/settings">
+<!--    <LinearLayout-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:orientation="horizontal"-->
+<!--        android:layout_marginLeft="30dp"-->
+<!--        android:layout_marginTop="20dp"-->
+<!--        android:gravity="center|left"-->
+<!--        android:id="@+id/settings">-->
 
 
-        <de.hdodenhof.circleimageview.CircleImageView
-            android:layout_width="24dp"
-            android:layout_height="24dp"
-            android:src="@drawable/ic_alexa_launcher" />
+<!--&lt;!&ndash;        <de.hdodenhof.circleimageview.CircleImageView&ndash;&gt;-->
+<!--&lt;!&ndash;            android:layout_width="24dp"&ndash;&gt;-->
+<!--&lt;!&ndash;            android:layout_height="24dp"&ndash;&gt;-->
+<!--&lt;!&ndash;            android:src="@drawable/ic_alexa_launcher" />&ndash;&gt;-->
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="match_parent"
-            android:layout_marginLeft="20dp"
-            android:text="Amazon Alexa"
-            android:fontFamily="@font/amazonemberdisplay_regular"
-            android:textSize="20dp"
-            android:textColor="#FAFAFA"
-            />
+<!--        <TextView-->
+<!--            android:layout_width="wrap_content"-->
+<!--            android:layout_height="match_parent"-->
+<!--            android:layout_marginLeft="20dp"-->
+<!--            android:text="Amazon Alexa"-->
+<!--            android:fontFamily="@font/amazonemberdisplay_regular"-->
+<!--            android:textSize="20dp"-->
+<!--            android:textColor="#FAFAFA"-->
+<!--            />-->
 
-    </LinearLayout>
+<!--    </LinearLayout>-->
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -117,15 +120,16 @@
         android:id="@+id/logoutavs">
 
 
-        <de.hdodenhof.circleimageview.CircleImageView
-            android:layout_width="24dp"
-            android:layout_height="27dp"
-            android:src="@drawable/ic_alexa_launcher"/>
+<!--        <de.hdodenhof.circleimageview.CircleImageView-->
+<!--            android:layout_width="24dp"-->
+<!--            android:layout_height="27dp"-->
+<!--            android:src="@drawable/ic_alexa_launcher"/>-->
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
             android:layout_marginLeft="20dp"
+            android:fontFamily="@font/amazonemberdisplay_regular"
             android:text="Sign Out "
             android:textSize="20sp"
             android:textColor="#FAFAFA" />
@@ -140,15 +144,16 @@
         android:gravity="center|left"
         android:id="@+id/about">
 
-        <de.hdodenhof.circleimageview.CircleImageView
-            android:layout_width="wrap_content"
-            android:layout_height="match_parent"
-            android:src="@drawable/ic_info_black_24dp"/>
+<!--        <de.hdodenhof.circleimageview.CircleImageView-->
+<!--            android:layout_width="wrap_content"-->
+<!--            android:layout_height="match_parent"-->
+<!--            android:src="@drawable/ic_info_black_24dp"/>-->
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
             android:layout_marginLeft="20dp"
+            android:fontFamily="@font/amazonemberdisplay_regular"
             android:text="Instructions "
             android:textSize="20dp"
             android:textColor="#FAFAFA" />

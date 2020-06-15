@@ -67,15 +67,15 @@ public class NavigationFragment extends Fragment {
             }
         });
 
-        LinearLayout settings = layout.findViewById(R.id.settings);
-        settings.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                BoolSettings = true;
-                mDrawerLayout.closeDrawers();
-
-            }
-        });
+//        LinearLayout settings = layout.findViewById(R.id.settings);
+//        settings.setOnClickListener(new View.OnClickListener() {
+//            @Override
+//            public void onClick(View view) {
+//                BoolSettings = true;
+//                mDrawerLayout.closeDrawers();
+//
+//            }
+//        });
 
         LinearLayout connect = layout.findViewById(R.id.connect);
         connect.setOnClickListener(new View.OnClickListener() {
