@@ -1,0 +1,40 @@
+<resources>
+    <string name="app_name">CompanionApp</string>
+    <string name="title_activity_main2">Main2Activity</string>
+    <string name="general">General</string>
+    <string name="logout">logout</string>
+    <string name="logout_sub">click to logout</string>
+    <string name="ok_action">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="welcome">Welcome to AVS Companion App!</string>
+    <string name="connect">Connect</string>
+    <string name="address_title">Enter IP to get values from Alexa Built-in product</string>
+    <string name="address_hint">Eg: https://ip:port</string>
+    <string name="error">Message</string>
+    <string name="success_message">Your device is now successfully provisioned and ready to use.</string>
+    <string name="login_button_description">Login</string>
+    <string name="saved_device_address" translatable="false">saved_device_address</string>
+    <string name="title_activity_navigation_drawer">NavigationDrawerActivity</string>
+    <string name="navigation_drawer_open">Open navigation drawer</string>
+    <string name="navigation_drawer_close">Close navigation drawer</string>
+    <string name="nav_header_title">CompanionApp</string>
+    <string name="nav_header_desc">Navigation header</string>
+    <string name="action_settings">Settings</string>
+
+    <string name="menu_home">Home</string>
+    <string name="menu_gallery">Gallery</string>
+    <string name="menu_slideshow">Slideshow</string>
+    <string name="menu_tools">Tools</string>
+    <string name="menu_share">Share</string>
+    <string name="menu_send">Send</string>
+    <string name="info">Steps:
+                    1.Enter ip:port to get values from Alexa Built-in product and Press Connect button.
+                    2.Wait till Mobile Device get Provisioned successfully.
+                    3.Click login and Enter credentials.
+                    4.Wait for Success message conformation. </string>
+
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="loginbtn">Sign in with Amazon</string>
+    <string name="hyperlink">To learn more and access additional features,\n download the <a href="https://alexa.amazon.com">Amazon Alexa App</a></string>
+</resources>

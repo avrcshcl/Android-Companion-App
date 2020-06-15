@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#043857"
+    tools:context=".login">
+        <include
+            android:id="@+id/toolbar"
+            layout="@layout/toolbar"
+            android:textColor="#FAFAFA"
+            android:windowActionBarOverlay="true" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/authcode"
+            android:layout_marginTop="20dp"
+            android:layout_below="@+id/toolbar"
+            android:textStyle="bold"
+            android:textColor="#FAFAFA"
+            android:text="authcode : "/>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/clientid"
+            android:layout_marginTop="40dp"
+            android:layout_alignLeft="@+id/authcode"
+            android:layout_below="@+id/authcode"
+            android:textStyle="bold"
+            android:textColor="#FAFAFA"
+            android:text="clientid : "/>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/redirectionurl"
+            android:layout_marginTop="40dp"
+            android:layout_alignLeft="@+id/clientid"
+            android:layout_below="@+id/clientid"
+            android:textStyle="bold"
+            android:textColor="#FAFAFA"
+            android:text="redirectionurl : "/>
+
+        <TextView
+            android:id="@+id/textView1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/toolbar"
+            android:layout_marginTop="20dp"
+            android:layout_alignLeft="@+id/authcode"
+            android:layout_marginLeft="70dp"
+            android:textColor="#FAFAFA"
+            android:maxLines="2"
+            android:text="Not logged in" />
+
+        <TextView
+            android:id="@+id/textView2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="40dp"
+            android:layout_alignLeft="@+id/clientid"
+            android:layout_below="@+id/authcode"
+            android:layout_marginLeft="65dp"
+            android:maxLines="2"
+            android:textColor="#FAFAFA"
+            android:text="Not logged in" />
+
+        <TextView
+            android:id="@+id/textView3"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="40dp"
+            android:layout_alignLeft="@+id/redirectionurl"
+            android:layout_below="@+id/clientid"
+            android:layout_marginLeft="95dp"
+            android:maxLines="2"
+            android:textColor="#FAFAFA"
+            android:text="Not logged in" />
+
+
+        <LinearLayout
+            android:orientation="horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/redirectionurl"
+            android:layout_marginTop="20dp"
+            android:layout_centerHorizontal="true"
+            android:id="@+id/linearLayout">
+
+                <EditText
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/addressTextView"
+                    android:layout_weight="1"
+                    android:layout_marginTop="10dp"
+                    android:textColor="#FAFAFA"
+                    android:textColorHint="#FAFAFA"
+                    android:hint="@string/address_hint" />
+
+                <FrameLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_marginTop="10dp">
+
+                        <Button
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/connect"
+                            android:id="@+id/connectButton"
+                            android:layout_gravity="center" />
+                        <ProgressBar
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:id="@+id/connectProgressBar"
+                            android:layout_gravity="center"
+                            android:visibility="gone" />
+                </FrameLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/messagetetview"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/linearLayout"
+            android:layout_marginTop="20dp">
+
+                <TextView
+                    android:id="@+id/loginMessage"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_centerInParent="true"
+                    android:layout_gravity="center"
+                    android:textColor="#FAFAFA"
+                    android:textAppearance="?android:attr/textAppearanceMedium"/>
+        </LinearLayout>
+
+</RelativeLayout>
+
+
+
+
+
+
+    <!--<?xml version="1.0" encoding="utf-8"?>-->
+<!--<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"-->
+<!--    xmlns:app="http://schemas.android.com/apk/res-auto"-->
+<!--        xmlns:tools="http://schemas.android.com/tools"-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="match_parent"-->
+
+<!--        tools:context=".login">-->
+<!--        <include-->
+<!--            android:id="@+id/toolbar"-->
+<!--            layout="@layout/toolbar"-->
+<!--            android:textColor="#FAFAFA"-->
+<!--            android:windowActionBarOverlay="true" />-->
+
+<!--        <ImageView-->
+<!--            android:id="@+id/btn"-->
+<!--            android:layout_width="wrap_content"-->
+<!--            android:layout_height="246px"-->
+<!--            android:layout_centerHorizontal="true"-->
+<!--            android:layout_marginTop="150dp"-->
+<!--            android:src="@drawable/ic_main_alexa_imagetext" />-->
+
+<!--        <TextView-->
+<!--            android:id="@+id/main_activity_text"-->
+<!--            android:layout_width="wrap_content"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:layout_below="@+id/btn"-->
+<!--            android:layout_marginTop="174px"-->
+<!--            android:layout_centerHorizontal="true"-->
+<!--            android:textAlignment="center"-->
+<!--            android:text="Your device includes access to Alexa.Connect your Amazon account to access personalized features"-->
+<!--            android:textSize="20sp" />-->
+<!--        <TextView-->
+<!--            android:id="@+id/main_activity_textsmall"-->
+<!--            android:layout_width="wrap_content"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:layout_below="@+id/main_activity_text"-->
+<!--            android:layout_marginTop="44dp"-->
+<!--            android:layout_centerHorizontal="true"-->
+<!--            android:textAlignment="center"-->
+<!--            android:text="Alexa allows you to use your voice to play music and get news,sports scores,weather and more—all hands-free.All you have to do is ask Alexa."-->
+<!--            android:textSize="14sp" />-->
+
+<!--        <Button-->
+<!--            android:id="@+id/signinButton"-->
+<!--            android:layout_width="924px"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:layout_centerHorizontal="true"-->
+<!--            android:layout_marginTop="170dp"-->
+<!--            android:layout_below="@+id/main_activity_text"-->
+<!--            android:background="#00CAFF"-->
+<!--            android:text="@string/loginbtn"-->
+<!--            android:textAllCaps="false" />-->
+
+
+<!--    </RelativeLayout>-->
+
+
+
+

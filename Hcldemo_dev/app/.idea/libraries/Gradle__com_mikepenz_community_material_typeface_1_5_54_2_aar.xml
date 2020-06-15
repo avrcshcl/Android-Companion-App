@@ -1,0 +1,14 @@
+<component name="libraryTable">
+  <library name="Gradle: com.mikepenz:community-material-typeface:1.5.54.2@aar">
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/d5a61dad4d6c77b9bf403724fc283de0/community-material-typeface-1.5.54.2/jars/classes.jar!/" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/d5a61dad4d6c77b9bf403724fc283de0/community-material-typeface-1.5.54.2/res" />
+    </CLASSES>
+    <JAVADOC>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/com.mikepenz/community-material-typeface/1.5.54.2/4e5d9d40911455eaa3328e4bcc196f169667b6d1/community-material-typeface-1.5.54.2-javadoc.jar!/" />
+    </JAVADOC>
+    <SOURCES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/com.mikepenz/community-material-typeface/1.5.54.2/6ff5867959b6ac54d5ca28fd5fbd36e0c0539e98/community-material-typeface-1.5.54.2-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>

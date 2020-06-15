@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+
+
+    tools:context=".login">
+    <include
+        android:id="@+id/toolbar"
+        layout="@layout/toolbar"
+        android:textColor="#FAFAFA"
+        android:windowActionBarOverlay="true" />
+
+    <ImageView
+        android:id="@+id/btn"
+        android:layout_width="wrap_content"
+        android:layout_height="246px"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="150dp"
+        android:src="@drawable/ic_main_alexa_imagetext" />
+
+    <TextView
+        android:id="@+id/main_activity_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/btn"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="174px"
+        android:layout_marginLeft="68px"
+        android:fontFamily="@font/amazonemberdisplay_light"
+        android:text="Your device includes access to Alexa.Connect your Amazon account to access personalized features"
+        android:textAlignment="center"
+        android:textSize="52px" />
+    <TextView
+        android:id="@+id/main_activity_textsmall"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/main_activity_text"
+        android:layout_marginTop="44dp"
+        android:layout_centerHorizontal="true"
+        android:textAlignment="center"
+        android:fontFamily="@font/amazonemberdisplay_light"
+        android:layout_marginLeft="50px"
+        android:text="Alexa allows you to use your voice to play music and \n get news,sports scores,weather and more—all hands-free.All you have to do is ask Alexa."
+        android:textSize="36px" />
+
+    <Button
+        android:id="@+id/signinButton"
+        android:layout_width="924px"
+        android:layout_height="wrap_content"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="170dp"
+        android:layout_below="@+id/main_activity_text"
+        android:background="#00CAFF"
+        android:text="@string/loginbtn"
+        android:textAllCaps="false" />
+
+
+</RelativeLayout>

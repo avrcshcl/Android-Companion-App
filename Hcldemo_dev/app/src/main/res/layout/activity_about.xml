@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#043857"
+    tools:context=".aboutActivity">
+    <include
+        android:id="@+id/toolbar"
+        layout="@layout/toolbar"
+        android:background="#043857"
+        android:textColor="#FAFAFA"
+        android:windowActionBarOverlay="true" />
+
+    <TextView
+        android:id="@+id/textView1"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/toolbar"
+        android:text="Instructions"
+        android:fontFamily="serif-monospace"
+        android:layout_centerHorizontal="true"
+        android:lineSpacingMultiplier="1"
+        android:textAppearance="?android:attr/textAppearanceLarge"
+        android:textColor="#FAFAFA"
+        android:scrollbars = "vertical"
+        android:autoLink="web"
+        android:textStyle="bold"/>
+    <!--android:background="#D3D3D3" -->
+</RelativeLayout>

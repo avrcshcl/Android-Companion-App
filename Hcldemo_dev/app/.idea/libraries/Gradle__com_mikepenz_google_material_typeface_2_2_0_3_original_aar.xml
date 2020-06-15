@@ -1,0 +1,14 @@
+<component name="libraryTable">
+  <library name="Gradle: com.mikepenz:google-material-typeface:2.2.0.3.original@aar">
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/d75e5e9cfb065493574b4dd0477b2b17/google-material-typeface-2.2.0.3.original/jars/classes.jar!/" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/d75e5e9cfb065493574b4dd0477b2b17/google-material-typeface-2.2.0.3.original/res" />
+    </CLASSES>
+    <JAVADOC>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/com.mikepenz/google-material-typeface/2.2.0.3.original/7214fbe849597ebd9513f9a756e26e0c4cf5882b/google-material-typeface-2.2.0.3.original-javadoc.jar!/" />
+    </JAVADOC>
+    <SOURCES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/com.mikepenz/google-material-typeface/2.2.0.3.original/4e66dfc54925b10d64445236fe0abe903bb78e63/google-material-typeface-2.2.0.3.original-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>
