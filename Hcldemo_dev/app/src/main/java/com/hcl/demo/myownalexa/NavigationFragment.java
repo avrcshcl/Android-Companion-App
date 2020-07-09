@@ -3,11 +3,11 @@ package com.hcl.demo.myownalexa;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.support.annotation.Nullable;
-import android.support.v4.app.Fragment;
-import android.support.v4.widget.DrawerLayout;
-import android.support.v7.app.ActionBarDrawerToggle;
-import android.support.v7.widget.Toolbar;
+import androidx.annotation.Nullable;
+import androidx.appcompat.app.ActionBarDrawerToggle;
+import androidx.appcompat.widget.Toolbar;
+import androidx.drawerlayout.widget.DrawerLayout;
+import androidx.fragment.app.Fragment;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -126,7 +126,8 @@ public class NavigationFragment extends Fragment {
                     startActivity(i);
                 } else if (BoolLogin) {
                     BoolLogin = false;
-                    Intent x = new Intent(getActivity(), Introductionscreen.class);
+                    Intent x = new Intent(getActivity(), DeviceListActivity.class);
+                    //Intent x = new Intent(getActivity(), Introductionscreen.class);
                     x.putExtra("Induction",100);
                     startActivity(x);
                 }

@@ -6,15 +6,17 @@ import android.content.DialogInterface;
 import android.content.Intent;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
+import android.net.nsd.NsdManager;
+import android.net.nsd.NsdServiceInfo;
 import android.os.AsyncTask;
 import android.os.Bundle;
 import android.provider.Settings;
-import android.support.annotation.NonNull;
-import android.support.v4.app.DialogFragment;
-import android.support.v4.app.FragmentManager;
-import android.support.v7.app.AlertDialog;
-import android.support.v7.app.AppCompatActivity;
-import android.support.v7.widget.Toolbar;
+import androidx.annotation.NonNull;
+import androidx.fragment.app.DialogFragment;
+import androidx.fragment.app.FragmentManager;
+import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
 import android.util.Log;
 import android.view.Menu;
 import android.view.MenuInflater;
@@ -32,16 +34,17 @@ import com.amazon.identity.auth.device.api.authorization.AuthorizeRequest;
 import com.amazon.identity.auth.device.api.authorization.AuthorizeResult;
 import com.amazon.identity.auth.device.api.authorization.ScopeFactory;
 import com.amazon.identity.auth.device.api.workflow.RequestContext;
-import com.amazon.identity.auth.device.authorization.api.AmazonAuthorizationManager;
-import com.hcl.demo.myownalexa.AccessConstant.CodeVerifierandChallengeMethods;
 import com.hcl.demo.myownalexa.sharedpref.Util;
 
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.security.NoSuchAlgorithmException;
-
-import static com.hcl.demo.myownalexa.AccessConstant.CodeVerifierandChallengeMethods.generateCodeChallenge;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.PrintWriter;
+import java.net.InetAddress;
+import java.net.Socket;
 
 
 public class Introductionscreen extends AppCompatActivity {
@@ -50,6 +53,7 @@ public class Introductionscreen extends AppCompatActivity {
     int callbackId;
     Button signinbtn;
     String codeVerifier;
+	String ipAddress;
     String codeChallenge;
     private Toolbar toolbar;
     private ProvisioningClient mProvisioningClient;
@@ -61,6 +65,11 @@ public class Introductionscreen extends AppCompatActivity {
     private static final String BUNDLE_KEY_MESSAGE = "message";
     private static final String BUNDLE_KEY_EXCEPTION = "exception";
     private RequestContext mRequestContext;
+
+    private Socket socket;
+    private PrintWriter output;
+    private BufferedReader input;
+    public String mRPiAddress;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -84,14 +93,20 @@ public class Introductionscreen extends AppCompatActivity {
             showAlertDialog(e);
             Log.e("Introductionscreen", "Unable to use Provisioning Client. CA Certificate is incorrect or does not exist.", e);
         }
+        ipAddress = this.getIntent().getStringExtra("IP_ADDRESS");
         signinbtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                login();
+                new Thread(new Runnable() {
+                    @Override
+                    public void run() {
+                        Log.d("avrcs", "Login");
+                        login();
+                    }
+                }).start();
             }
         });
     }
-
 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
@@ -126,38 +141,45 @@ public class Introductionscreen extends AppCompatActivity {
                 return super.onOptionsItemSelected(item);
         }
     }
+
+    private void openSocketConnection() {
+        try {
+            socket = new Socket(ipAddress, 5757);
+            output = new PrintWriter(socket.getOutputStream());
+            input = new BufferedReader(new InputStreamReader(socket.getInputStream()));
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
     private void login() {
         if(isNetworkAvailable()) {
+            openSocketConnection();
             final JSONObject scopeData = new JSONObject();
             final JSONObject productInstanceAttributes = new JSONObject();
-            //Need to get from H/W so commented for now
-//                    String codeChallenge = mDeviceProvisioningInfo.getCodeChallenge();
-//                    String codeChallengeMethod = mDeviceProvisioningInfo.getCodeChallengeMethod();
-            String PRODUCT_DSN = Settings.Secure.getString(getApplicationContext().getContentResolver(),Settings.Secure.ANDROID_ID);
             try {
-                codeVerifier = CodeVerifierandChallengeMethods.generateCodeVerifier();
-                codeChallenge = generateCodeChallenge(codeVerifier, "S256");
-            } catch (NoSuchAlgorithmException e) {
-                throw new RuntimeException("Your JRE does not support the required "
-                        + "SHA-256" + " algorithm.", e);
-            }
+                output.write("get_codechallange");
+                output.flush();
+                codeChallenge = input.readLine();
+                Log.d("avrcs", "codeChallenge = " + codeChallenge);
 
-            try {
-                //productInstanceAttributes.put(DEVICE_SERIAL_NUMBER, mDeviceProvisioningInfo.getDsn());
-                //scopeData.put(PRODUCT_ID,"mDeviceProvisioningInfo.getProductId());
-                productInstanceAttributes.put(DEVICE_SERIAL_NUMBER,PRODUCT_DSN);
+                output.write("get_dns_id");
+                output.flush();
+                String dns = input.readLine();
+                Log.d("avrcs", "dns = " + dns);
+                productInstanceAttributes.put(DEVICE_SERIAL_NUMBER, dns);
                 scopeData.put(PRODUCT_INSTANCE_ATTRIBUTES, productInstanceAttributes);
-                scopeData.put(PRODUCT_ID, "Hcldemonew");
+                output.write("get_product_id");
+                output.flush();
+                String productId = input.readLine();
+                Log.d("avrcs", "product ID = " + productId);
+                scopeData.put(PRODUCT_ID, productId);
 
                 AuthorizationManager.authorize(new AuthorizeRequest.Builder(mRequestContext)
-                        //Enable the below line and disable 2nd line to use the AVS Hosted Splash screen
-                        //for final we need to enable and test with this change.
-                        // .addScopes(ScopeFactory.scopeNamed("alexa:voice_service:pre_auth"),ScopeFactory.scopeNamed(ALEXA_ALL_SCOPE, scopeData))
-                        .addScope(ScopeFactory.scopeNamed("alexa:voice_service:pre_auth"))
+                        .addScopes(ScopeFactory.scopeNamed("alexa:voice_service:pre_auth"),ScopeFactory.scopeNamed("alexa:all", scopeData))
                         .forGrantType(AuthorizeRequest.GrantType.AUTHORIZATION_CODE)
                         .withProofKeyParameters(codeChallenge,CODE_CHALLENGE_METHOD)
                         .build());
-            } catch (JSONException e) {
+            } catch (JSONException | IOException e) {
                 e.printStackTrace();
             }
         } else {
@@ -194,8 +216,35 @@ public class Introductionscreen extends AppCompatActivity {
             Util.setauthCode(Introductionscreen.this,authorizeResult.getAuthorizationCode());
             Util.setclientId(Introductionscreen.this,authorizeResult.getClientId());
             Util.setredirectUri(Introductionscreen.this,authorizeResult.getRedirectURI());
+            try {
+                output.write("set_comp_data");
+                output.flush();
+                Log.d("avrcs", "set_comp_data = " + input.readLine());
+                output.write("set_client_id");
+                output.flush();
+                Log.d("avrcs", "set_client_id = " + input.readLine());
+                output.write(authorizeResult.getClientId());
+                output.flush();
+                Log.d("avrcs", "authorizeResult.getClientId() = " + input.readLine());
+                output.write("set_auth_code");
+                output.flush();
+                Log.d("avrcs", "set_auth_code = " + input.readLine());
+                output.write(authorizeResult.getAuthorizationCode());
+                output.flush();
+                Log.d("avrcs", "authorizeResult.getAuthorizationCode() = " + input.readLine());
+                output.write("set_redirect_url");
+                output.flush();
+                Log.d("avrcs", "set_redirect_url = " + input.readLine());
+                output.write(authorizeResult.getRedirectURI());
+                output.flush();
+                Log.d("avrcs", "authorizeResult.getRedirectURI() = " + input.readLine());
+                output.write("start_auth");
+                output.flush();
+                Log.d("avrcs", "start_auth = " + input.readLine());
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
 
-            //final String sessionId = mDeviceProvisioningInfo.getSessionId(); //temp need to check enable laterØ
             final CompanionProvisioningInfo companionProvisioningInfo = new CompanionProvisioningInfo("chandra", clientId, redirectUri, authorizationCode);
 
             new AsyncTask<Void, Void, Void>() {
@@ -227,6 +276,7 @@ public class Introductionscreen extends AppCompatActivity {
                         Util.clearPreference(Introductionscreen.this);
                     } else {
                        //loginclass.settextview();
+
                         showCustomerEducationScreen();
 
                     }

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+xmlns:tools="http://schemas.android.com/tools"
+android:layout_width="match_parent"
+android:layout_height="match_parent"
+tools:context=".DeviceListActivity">
+    <include
+        layout="@layout/toolbar"
+        android:id="@+id/toolbar"/>
+
+    <ProgressBar
+        android:id="@+id/pBar"
+        style="?android:attr/progressBarStyleInverse"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:minHeight="50dp"
+        android:minWidth="200dp"
+        android:layout_centerInParent="true"
+        android:visibility="invisible"
+        android:indeterminate="false"
+        android:progress="0" />
+
+<!--<Button-->  //commented will reuse later
+<!--    android:id="@+id/button"-->
+<!--    android:layout_width="wrap_content"-->
+<!--    android:layout_height="wrap_content"-->
+<!--    android:layout_centerInParent="true"-->
+<!--    android:layout_below="@+id/device_list"-->
+<!--    android:layout_marginBottom="10dp"-->
+<!--    android:text="Scan For Devices" />-->
+
+<ListView
+    android:id="@+id/device_list"
+    android:layout_width="match_parent"
+    android:layout_below="@+id/toolbar"
+    android:layout_height="match_parent" />
+
+</RelativeLayout>

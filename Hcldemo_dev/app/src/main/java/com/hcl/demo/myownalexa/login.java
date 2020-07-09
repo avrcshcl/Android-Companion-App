@@ -11,12 +11,12 @@ import android.net.wifi.WifiManager;
 import android.os.AsyncTask;
 import android.os.Bundle;
 import android.provider.Settings;
-import android.support.annotation.NonNull;
-import android.support.v4.app.DialogFragment;
-import android.support.v4.app.FragmentManager;
-import android.support.v7.app.AlertDialog;
-import android.support.v7.app.AppCompatActivity;
-import android.support.v7.widget.Toolbar;
+import androidx.annotation.NonNull;
+import androidx.fragment.app.DialogFragment;
+import androidx.fragment.app.FragmentManager;
+import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.MenuItem;
@@ -258,6 +258,8 @@ public class login extends AppCompatActivity {
             try {
                 codeVerifier = CodeVerifierandChallengeMethods.generateCodeVerifier();
                 codeChallenge = generateCodeChallenge(codeVerifier, "S256");
+                Log.d("avrcs", "codeVerifier = " + codeVerifier);
+                Log.d("avrcs", "codeChallenge = " + codeChallenge);
             } catch (NoSuchAlgorithmException e) {
                 throw new RuntimeException("Your JRE does not support the required "
                         + "SHA-256" + " algorithm.", e);

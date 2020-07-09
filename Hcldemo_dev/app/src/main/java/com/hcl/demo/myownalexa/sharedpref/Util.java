@@ -22,6 +22,7 @@ public class Util {
     private static final String DSN = "dsn";
     private static final String PRODUCT_ID = "productId";
     private static final String KEY_DEVICE_ADDRESS = "deviceaddress";
+    public static final String KEY_ACCOUNT_NAME = "accountname";
 
 
     public static SharedPreferences getPrefernces(Context context){
@@ -37,7 +38,9 @@ public class Util {
     }
 
     public static void clearPreference(Context context) {
+        String x = getaccountname(context);
         get(context).edit().clear().apply();
+        setaccountname(context,x);
     }
 
     public static String getclientId(Context context) {
@@ -63,6 +66,12 @@ public class Util {
     }
     public static void setdeviceAddress(Context context, String iv) {
         get(context).edit().putString(KEY_DEVICE_ADDRESS, iv).apply();
+    }
+    public static String getaccountname(Context context) {
+        return get(context).getString(KEY_ACCOUNT_NAME, null);
+    }
+    public static  void setaccountname(Context context,String accountname) {
+        get(context).edit().putString(KEY_ACCOUNT_NAME, accountname).apply();
     }
 
 //    public static OkHttpClient getOkhttp() {

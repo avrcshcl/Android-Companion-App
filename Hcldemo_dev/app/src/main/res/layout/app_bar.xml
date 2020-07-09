@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<android.support.design.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:orientation="vertical"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#043857"
     tools:context="com.hcl.demo.myownalexa.login">
+<!--    android:background="#043857"-->
 
     <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
         android:id="@+id/activity_main"
@@ -17,25 +17,38 @@
         android:paddingRight="@dimen/activity_horizontal_margin"
         android:paddingTop="@dimen/activity_vertical_margin">
 
-        <ImageView
+       <!-- <ImageView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:id="@+id/btn"
             android:src="@mipmap/ic_alexa_launcher"
             android:layout_centerHorizontal="true"
-            android:layout_centerVertical="true"/>
+            android:layout_centerVertical="true"/> -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/loginname"
+            android:layout_above="@+id/btn"
+            android:layout_marginTop="250dp"
+            android:layout_centerHorizontal="true"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:text="Welcome Guest"/>
+<!--        android:textColor="#FAFAFA"-->
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_below="@+id/btn"
+            android:layout_below="@+id/loginname"
             android:layout_centerHorizontal="true"
             android:layout_marginTop="5dp"
             android:text="Press &#x2630; for more options"
-            android:textSize="15dp"
-            android:textColor="#FAFAFA"
+            android:textSize="15sp"
+
             android:id="@+id/main_activity_text"/>
+<!--        android:textColor="#FAFAFA"-->
+
 
     </RelativeLayout>
 
-</android.support.design.widget.CoordinatorLayout>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
