@@ -2,7 +2,7 @@
 
 
 
-## How to run the application ?s
+## How to run the application ?
 
    1. Follow the process for creating a connected device detailed at this Amazon link  https://developer.amazon.com/appsandservices/solutions/alexa/alexa-voice-service/getting-started-with-the-alexa-voice-service.
    2. Also see this github link for better understanding https://github.com/alexa/alexa-avs-sample-app. **Don't forget to enable your
