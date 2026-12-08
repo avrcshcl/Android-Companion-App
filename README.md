@@ -15,7 +15,7 @@
    private static final String PRODUCT_ID = "xxxxxxxxx"; //used to identify the product during Authorization
    ```
     
-   5. Build and run the sample app using Gradle from the command line or Android Studio!
+   5. Build and run the app using Gradle from the command line or Android Studio!
    
    
 ## License
