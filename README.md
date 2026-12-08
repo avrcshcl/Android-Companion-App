@@ -1,11 +1,7 @@
 # Android Companion App
 
 Application Demo
-
-<video width="720" controls> 
-<source src="assets/demo.mp4" type="video/mp4">
-Your browser does not support the video tag. 
-</video>
+[![Video Preview](https://github.com/avrcshcl/Android-Companion-App/edit/master/demo.mp4)](https://github.com/avrcshcl/Android-Companion-App/edit/master/demo.mp4)
 
 ## How to run the application ?
 
