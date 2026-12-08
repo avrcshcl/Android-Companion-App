@@ -1,8 +1,11 @@
 # Android Companion App
 
-Application Demo
-[![Video Preview](https://github.com/avrcshcl/Android-Companion-App/edit/master/demo.mp4)](https://github.com/avrcshcl/Android-Companion-App/edit/master/demo.mp4)
-
+preview
+<a href="./demo.mp4">
+  <img src="https://img.icons8.com/fluency/96/circled-play.png"
+       width="36"
+       alt="Watch Demo">
+</a>
 ## How to run the application ?
 
    1. Follow the process for creating a connected device detailed at this Amazon link  https://developer.amazon.com/appsandservices/solutions/alexa/alexa-voice-service/getting-started-with-the-alexa-voice-service.
