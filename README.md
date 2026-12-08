@@ -1,6 +1,11 @@
 # Android Companion App
 
+Application Demo
 
+<video width="720" controls> 
+<source src="assets/demo.mp4" type="video/mp4">
+Your browser does not support the video tag. 
+</video>
 
 ## How to run the application ?
 
@@ -19,5 +24,9 @@
    
    
 ## License
+This project is licensed under the Apache License, Version 2.0.
 
+You may obtain a copy of the License at:
+
+https://www.apache.org/licenses/LICENSE-2.0
  
